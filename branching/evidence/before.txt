@@ -1,0 +1,15 @@
+* 1468aa8 (HEAD -> git-rebase, origin/git-rebase) git-rebase 2
+* 638e62d git-rebase 1
+| * 7a663f5 (origin/main, origin/HEAD, main) main: adjust rebase.sh
+|/
+| * 212ec98 (origin/git-merge, git-merge) merge: use shift
+| * e36ad24 merge: @ instead *
+|/
+* 94483d4 prepare for merge and rebase
+* 677ec6f Add commit history screenshot
+* 3f242c6 Add verification evidence
+* 1429873 Moved and deleted
+* 3f6bf76 Prepare to delete and move
+* fd47cf8 Added gitignore
+* e619a46 First commit
+* a773a82 Initial commit

@@ -1,0 +1,285 @@
+=== INITIAL FILES ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add --chmod=+x branching/merge.sh branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit -m prepare for merge and rebase
+  [main 94483d4] prepare for merge and rebase
+   2 files changed, 16 insertions(+)
+   create mode 100755 branching/merge.sh
+   create mode 100755 branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin 94483d4cb9cae9108fb35724127d5ed3c87567a4:refs/heads/main
+  To https://github.com/stwan/devops-netology.git
+     677ec6f..94483d4  94483d4cb9cae9108fb35724127d5ed3c87567a4 -> main
+  [exit=0]
+=== MERGE BRANCH ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false switch -c git-merge
+  Switched to a new branch 'git-merge'
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add -- branching/merge.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false diff --cached --check
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit -m merge: @ instead *
+  [git-merge e36ad24] merge: @ instead *
+   1 file changed, 2 insertions(+), 2 deletions(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push --force-with-lease=refs/heads/git-merge: origin e36ad24909b23860fdbcd429b34ea550dabe8f23:refs/heads/git-merge
+  remote:
+  remote: Create a pull request for 'git-merge' on GitHub by visiting:
+  remote:      https://github.com/stwan/devops-netology/pull/new/git-merge
+  remote:
+  To https://github.com/stwan/devops-netology.git
+   * [new branch]      e36ad24909b23860fdbcd429b34ea550dabe8f23 -> git-merge
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add -- branching/merge.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false diff --cached --check
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit -m merge: use shift
+  [git-merge 212ec98] merge: use shift
+   1 file changed, 3 insertions(+), 2 deletions(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin 212ec98637423dc3671d32fd6106adad048d46c6:refs/heads/git-merge
+  To https://github.com/stwan/devops-netology.git
+     e36ad24..212ec98  212ec98637423dc3671d32fd6106adad048d46c6 -> git-merge
+  [exit=0]
+=== MAIN CHANGES ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false switch main
+  Switched to branch 'main'
+  Your branch is up to date with 'origin/main'.
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add -- branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false diff --cached --check
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit -m main: adjust rebase.sh
+  [main 7a663f5] main: adjust rebase.sh
+   1 file changed, 3 insertions(+), 2 deletions(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin 7a663f5fc4c6be4427cb78919d8de425123a5c7d:refs/heads/main
+  To https://github.com/stwan/devops-netology.git
+     94483d4..7a663f5  7a663f5fc4c6be4427cb78919d8de425123a5c7d -> main
+  [exit=0]
+=== REBASE BRANCH FROM ORIGINAL COMMIT ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false switch -c git-rebase 94483d4cb9cae9108fb35724127d5ed3c87567a4
+  Switched to a new branch 'git-rebase'
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add -- branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false diff --cached --check
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit -m git-rebase 1
+  [git-rebase 638e62d] git-rebase 1
+   1 file changed, 3 insertions(+), 2 deletions(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push --force-with-lease=refs/heads/git-rebase: origin 638e62d7fd143e386c45fc7f14931212d95121d5:refs/heads/git-rebase
+  remote:
+  remote: Create a pull request for 'git-rebase' on GitHub by visiting:
+  remote:      https://github.com/stwan/devops-netology/pull/new/git-rebase
+  remote:
+  To https://github.com/stwan/devops-netology.git
+   * [new branch]      638e62d7fd143e386c45fc7f14931212d95121d5 -> git-rebase
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add -- branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false diff --cached --check
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit -m git-rebase 2
+  [git-rebase 1468aa8] git-rebase 2
+   1 file changed, 1 insertion(+), 1 deletion(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin 1468aa8fdb3fc301fef5c3aa3297cb20a5713493:refs/heads/git-rebase
+  To https://github.com/stwan/devops-netology.git
+     638e62d..1468aa8  1468aa8fdb3fc301fef5c3aa3297cb20a5713493 -> git-rebase
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false log --graph --oneline --decorate --all -24
+  * 1468aa8 (HEAD -> git-rebase, origin/git-rebase) git-rebase 2
+  * 638e62d git-rebase 1
+  | * 7a663f5 (origin/main, origin/HEAD, main) main: adjust rebase.sh
+  |/
+  | * 212ec98 (origin/git-merge, git-merge) merge: use shift
+  | * e36ad24 merge: @ instead *
+  |/
+  * 94483d4 prepare for merge and rebase
+  * 677ec6f Add commit history screenshot
+  * 3f242c6 Add verification evidence
+  * 1429873 Moved and deleted
+  * 3f6bf76 Prepare to delete and move
+  * fd47cf8 Added gitignore
+  * e619a46 First commit
+  * a773a82 Initial commit
+  [exit=0]
+=== MERGE INTO MAIN (NO CONFLICT) ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false switch main
+  Switched to branch 'main'
+  Your branch is up to date with 'origin/main'.
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false merge --no-ff --no-edit git-merge
+  Merge made by the 'ort' strategy.
+   branching/merge.sh | 5 +++--
+   1 file changed, 3 insertions(+), 2 deletions(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin e112a06acda66cfc8e369ec75db8b1c2d233e6d3:refs/heads/main
+  To https://github.com/stwan/devops-netology.git
+     7a663f5..e112a06  e112a06acda66cfc8e369ec75db8b1c2d233e6d3 -> main
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false log --graph --oneline --decorate --all -24
+  *   e112a06 (HEAD -> main, origin/main, origin/HEAD) Merge branch 'git-merge'
+  |\
+  | * 212ec98 (origin/git-merge, git-merge) merge: use shift
+  | * e36ad24 merge: @ instead *
+  * | 7a663f5 main: adjust rebase.sh
+  |/
+  | * 1468aa8 (origin/git-rebase, git-rebase) git-rebase 2
+  | * 638e62d git-rebase 1
+  |/
+  * 94483d4 prepare for merge and rebase
+  * 677ec6f Add commit history screenshot
+  * 3f242c6 Add verification evidence
+  * 1429873 Moved and deleted
+  * 3f6bf76 Prepare to delete and move
+  * fd47cf8 Added gitignore
+  * e619a46 First commit
+  * a773a82 Initial commit
+  [exit=0]
+=== INTERACTIVE REBASE: PICK + FIXUP ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false switch git-rebase
+  Switched to branch 'git-rebase'
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false rebase -i main
+  Rebasing (1/2)
+  Auto-merging branching/rebase.sh
+  CONFLICT (content): Merge conflict in branching/rebase.sh
+  error: could not apply 638e62d... git-rebase 1
+  hint: Resolve all conflicts manually, mark them as resolved with
+  hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+  hint: You can instead skip this commit: run "git rebase --skip".
+  hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+  hint: Disable this message with "git config set advice.mergeConflict false"
+  Could not apply 638e62d... # git-rebase 1
+  [exit=1]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false status --short
+  UU branching/rebase.sh
+  [exit=0]
+CONFLICT 1: retain main echo
+  | #!/bin/bash
+  | # display command line options
+  |
+  | count=1
+  | for param in "$@"; do
+  | <<<<<<< HEAD
+  |     echo "\$@ Parameter #$count = $param"
+  | =======
+  |     echo "Parameter: $param"
+  | >>>>>>> 638e62d (git-rebase 1)
+  |     count=$(( $count + 1 ))
+  | done
+  | echo "====="
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false commit --allow-empty -C REBASE_HEAD
+  [detached HEAD 89a68f1] git-rebase 1
+   Date: Tue Dec 29 22:39:09 2026 +0500
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false rebase --continue
+  Rebasing (2/2)
+  Auto-merging branching/rebase.sh
+  CONFLICT (content): Merge conflict in branching/rebase.sh
+  error: could not apply 1468aa8... git-rebase 2
+  hint: Resolve all conflicts manually, mark them as resolved with
+  hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+  hint: You can instead skip this commit: run "git rebase --skip".
+  hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+  hint: Disable this message with "git config set advice.mergeConflict false"
+  You can amend the commit now, with
+
+    git commit --amend
+
+  Once you are satisfied with your changes, run
+
+    git rebase --continue
+  [exit=1]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false status --short
+  UU branching/rebase.sh
+  [exit=0]
+CONFLICT 2: retain Next parameter
+  | #!/bin/bash
+  | # display command line options
+  |
+  | count=1
+  | for param in "$@"; do
+  | <<<<<<< HEAD
+  |     echo "\$@ Parameter #$count = $param"
+  | =======
+  |     echo "Next parameter: $param"
+  | >>>>>>> 1468aa8 (git-rebase 2)
+  |     count=$(( $count + 1 ))
+  | done
+  | echo "====="
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false add branching/rebase.sh
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false rebase --continue
+  [detached HEAD be950c2] git-rebase 1
+   Date: Tue Dec 29 22:39:09 2026 +0500
+   1 file changed, 1 insertion(+), 1 deletion(-)
+  Successfully rebased and updated refs/heads/git-rebase.
+  [exit=0]
+=== EXPECTED PUSH REJECTION ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin git-rebase:refs/heads/git-rebase
+  To https://github.com/stwan/devops-netology.git
+   ! [rejected]        git-rebase -> git-rebase (non-fast-forward)
+  error: failed to push some refs to 'https://github.com/stwan/devops-netology.git'
+  hint: Updates were rejected because the tip of your current branch is behind
+  hint: its remote counterpart. If you want to integrate the remote changes,
+  hint: use 'git pull' before pushing again.
+  hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+  [exit=1]
+=== SAFE FORCED UPDATE: LEASE ON ORIGINAL TIP ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push --force-with-lease=refs/heads/git-rebase:1468aa8fdb3fc301fef5c3aa3297cb20a5713493 origin git-rebase:refs/heads/git-rebase
+  To https://github.com/stwan/devops-netology.git
+   + 1468aa8...be950c2 git-rebase -> git-rebase (forced update)
+  [exit=0]
+=== FAST-FORWARD MERGE ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false switch main
+  Switched to branch 'main'
+  Your branch is up to date with 'origin/main'.
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false merge --ff-only git-rebase
+  Updating e112a06..be950c2
+  Fast-forward
+   branching/rebase.sh | 2 +-
+   1 file changed, 1 insertion(+), 1 deletion(-)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false -c credential.helper= -c credential.helper=!gh auth git-credential push origin main:refs/heads/main
+  To https://github.com/stwan/devops-netology.git
+     e112a06..be950c2  main -> main
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false -c rerere.enabled=false log --graph --oneline --decorate --all -24
+  * be950c2 (HEAD -> main, origin/main, origin/git-rebase, origin/HEAD, git-rebase) git-rebase 1
+  *   e112a06 Merge branch 'git-merge'
+  |\
+  | * 212ec98 (origin/git-merge, git-merge) merge: use shift
+  | * e36ad24 merge: @ instead *
+  * | 7a663f5 main: adjust rebase.sh
+  |/
+  * 94483d4 prepare for merge and rebase
+  * 677ec6f Add commit history screenshot
+  * 3f242c6 Add verification evidence
+  * 1429873 Moved and deleted
+  * 3f6bf76 Prepare to delete and move
+  * fd47cf8 Added gitignore
+  * e619a46 First commit
+  * a773a82 Initial commit
+  [exit=0]
+$ bash branching/merge.sh one "two words" three
+  Parameter #1 = one
+  Parameter #2 = two words
+  Parameter #3 = three
+  PASS
+$ bash branching/rebase.sh one "two words" three
+  Next parameter: one
+  Next parameter: two words
+  Next parameter: three
+  =====
+  PASS
+REMOTE BRANCHES VERIFIED: main, git-merge, git-rebase
