@@ -30,3 +30,7 @@
 
 - [Фактический вывод команд Git](evidence/commands.txt)
 - [История коммитов](https://github.com/stwan/devops-netology/commits/main/)
+
+### Скриншот истории коммитов
+
+![История коммитов](evidence/01-commit-history.png)
