@@ -1,0 +1,389 @@
+Git identity configured: Subbotin Stanislav
+Commit email configured (not included in this log).
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git --no-pager -c core.autocrlf=false diff --
+diff --git a/README.md b/README.md
+index 647b370..6a5b621 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,8 @@
+-# devops-netology
+\ No newline at end of file
++# devops-netology
++
++## Домашнее задание «Системы контроля версий»
++
++Субботин Станислав
++
++Репозиторий подготовлен для хранения скриптов и конфигураций курса DevOps.
++Для работы используется Git и удалённый публичный репозиторий GitHub.
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false add README.md
+(no output)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+$ git --no-pager -c core.autocrlf=false diff --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+diff --git a/README.md b/README.md
+index 647b370..6a5b621 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,8 @@
+-# devops-netology
+\ No newline at end of file
++# devops-netology
++
++## Домашнее задание «Системы контроля версий»
++
++Субботин Станислав
++
++Репозиторий подготовлен для хранения скриптов и конфигураций курса DevOps.
++Для работы используется Git и удалённый публичный репозиторий GitHub.
+
+$ git --no-pager -c core.autocrlf=false commit -m First commit
+[main e619a46] First commit
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+$ git --no-pager -c core.autocrlf=false diff --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git --no-pager -c core.autocrlf=false add .gitignore
+(no output)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   .gitignore
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   .gitignore
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	terraform/
+
+$ git --no-pager -c core.autocrlf=false add README.md terraform/.gitignore
+(no output)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   .gitignore
+	modified:   README.md
+	new file:   terraform/.gitignore
+
+$ git --no-pager -c core.autocrlf=false diff --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..df82499
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,6 @@
++# Local editor and OS files
++.DS_Store
++Thumbs.db
++*.swp
++*.tmp
++*.log
+diff --git a/README.md b/README.md
+index 6a5b621..3a43e14 100644
+--- a/README.md
++++ b/README.md
+@@ -6,3 +6,17 @@
+
+ Репозиторий подготовлен для хранения скриптов и конфигураций курса DevOps.
+ Для работы используется Git и удалённый публичный репозиторий GitHub.
++
++### Правила исключения файлов Terraform
++
++Использован [пример Terraform.gitignore](https://github.com/github/gitignore/blob/main/Terraform.gitignore).
++В каталоге terraform игнорируются локальные данные и кэш .terraform, файлы
++состояния (*.tfstate и их резервные копии), файлы переменных (*.tfvars и
++*.tfvars.json), которые могут содержать пароли, ключи и другие секреты,
++логи сбоев, локальные файлы переопределения, временная блокировка состояния,
++сохранённые планы (*.tfplan) и локальная конфигурация Terraform CLI.
++Файлы конфигурации .tf и .terraform.lock.hcl остаются доступными для контроля
++версий. Корневой .gitignore исключает временные файлы редакторов, служебные
++файлы ОС и локальные журналы.
++
++Правила проверены командой git check-ignore -v; результаты в журнале выполнения.
+diff --git a/terraform/.gitignore b/terraform/.gitignore
+new file mode 100644
+index 0000000..6197d38
+--- /dev/null
++++ b/terraform/.gitignore
+@@ -0,0 +1,47 @@
++# Local .terraform directories
++.terraform/
++
++# .tfstate files
++*.tfstate
++*.tfstate.*
++
++# Crash log files
++crash.log
++crash.*.log
++
++# Exclude all .tfvars files, which are likely to contain sensitive data, such as
++# password, private keys, and other secrets. These should not be part of version
++# control as they are data points which are potentially sensitive and subject
++# to change depending on the environment.
++*.tfvars
++*.tfvars.json
++
++# Ignore override files as they are usually used to override resources locally and so
++# are not checked in
++override.tf
++override.tf.json
++*_override.tf
++*_override.tf.json
++
++# Ignore transient lock info files created by terraform apply
++.terraform.tfstate.lock.info
++
++# Include override files you do wish to add to version control using negated pattern
++# !example_override.tf
++
++# Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
++# example: *tfplan*
++
++# Ignore CLI configuration files
++.terraformrc
++terraform.rc
++
++# Optional: ignore graph output files generated by `terraform graph`
++# *.dot
++
++# Optional: ignore plan files saved before destroying Terraform configuration
++# Uncomment the line below if you want to ignore planout files.
++# planout
++
++# Saved Terraform plans may contain sensitive data
++*.tfplan
+
+$ git --no-pager -c core.autocrlf=false commit -m Added gitignore
+[main fd47cf8] Added gitignore
+ 3 files changed, 67 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 terraform/.gitignore
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+$ git --no-pager -c core.autocrlf=false check-ignore -v --no-index -- terraform/.terraform/providers/test terraform/test.tfstate terraform/test.tfstate.backup terraform/private.tfvars terraform/private.tfvars.json terraform/crash.log terraform/override.tf terraform/local.tfplan terraform/.terraformrc editor.tmp
+terraform/.gitignore:2:.terraform/	terraform/.terraform/providers/test
+terraform/.gitignore:5:*.tfstate	terraform/test.tfstate
+terraform/.gitignore:6:*.tfstate.*	terraform/test.tfstate.backup
+terraform/.gitignore:16:*.tfvars	terraform/private.tfvars
+terraform/.gitignore:17:*.tfvars.json	terraform/private.tfvars.json
+terraform/.gitignore:9:crash.log	terraform/crash.log
+terraform/.gitignore:21:override.tf	terraform/override.tf
+terraform/.gitignore:47:*.tfplan	terraform/local.tfplan
+terraform/.gitignore:36:.terraformrc	terraform/.terraformrc
+.gitignore:5:*.tmp	editor.tmp
+
+$ git check-ignore -q --no-index -- terraform/main.tf
+exit=1 (not ignored)
+
+$ git check-ignore -q --no-index -- terraform/.terraform.lock.hcl
+exit=1 (not ignored)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	will_be_deleted.txt
+	will_be_moved.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git --no-pager -c core.autocrlf=false add will_be_deleted.txt will_be_moved.txt
+(no output)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   will_be_deleted.txt
+	new file:   will_be_moved.txt
+
+$ git --no-pager -c core.autocrlf=false diff --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+diff --git a/will_be_deleted.txt b/will_be_deleted.txt
+new file mode 100644
+index 0000000..ee10159
+--- /dev/null
++++ b/will_be_deleted.txt
+@@ -0,0 +1 @@
++will_be_deleted
+diff --git a/will_be_moved.txt b/will_be_moved.txt
+new file mode 100644
+index 0000000..cd5750f
+--- /dev/null
++++ b/will_be_moved.txt
+@@ -0,0 +1 @@
++will_be_moved
+
+$ git --no-pager -c core.autocrlf=false commit -m Prepare to delete and move
+[main 3f6bf76] Prepare to delete and move
+ 2 files changed, 2 insertions(+)
+ create mode 100644 will_be_deleted.txt
+ create mode 100644 will_be_moved.txt
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+$ git --no-pager -c core.autocrlf=false rm will_be_deleted.txt
+rm 'will_be_deleted.txt'
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	deleted:    will_be_deleted.txt
+
+$ git --no-pager -c core.autocrlf=false mv will_be_moved.txt has_been_moved.txt
+(no output)
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	renamed:    will_be_moved.txt -> has_been_moved.txt
+	deleted:    will_be_deleted.txt
+
+$ git --no-pager -c core.autocrlf=false diff --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+diff --git a/will_be_moved.txt b/has_been_moved.txt
+similarity index 100%
+rename from will_be_moved.txt
+rename to has_been_moved.txt
+diff --git a/will_be_deleted.txt b/will_be_deleted.txt
+deleted file mode 100644
+index ee10159..0000000
+--- a/will_be_deleted.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-will_be_deleted
+
+$ git --no-pager -c core.autocrlf=false commit -m Moved and deleted
+[main 1429873] Moved and deleted
+ 2 files changed, 1 deletion(-)
+ rename will_be_moved.txt => has_been_moved.txt (100%)
+ delete mode 100644 will_be_deleted.txt
+
+$ git --no-pager -c core.autocrlf=false status
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+$ git --no-pager -c core.autocrlf=false diff --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false diff --staged --
+(no output)
+
+$ git --no-pager -c core.autocrlf=false log --oneline --decorate
+1429873 (HEAD -> main) Moved and deleted
+3f6bf76 Prepare to delete and move
+fd47cf8 Added gitignore
+e619a46 First commit
+a773a82 (origin/main, origin/HEAD) Initial commit
