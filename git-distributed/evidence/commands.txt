@@ -1,0 +1,283 @@
+GitHub: https://github.com/stwan/devops-netology
+GitLab: https://gitlab.com/stwantod/devops-netology.git
+=== Remotes BEFORE adding GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote add gitlab https://gitlab.com/stwantod/devops-netology.git
+  [exit=0]
+=== Remotes AFTER adding GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (fetch)
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (push)
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+GitHub: https://github.com/stwan/devops-netology
+GitLab: https://gitlab.com/stwantod/devops-netology.git
+=== Remotes BEFORE adding GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (fetch)
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (push)
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+=== Remotes AFTER adding GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (fetch)
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (push)
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+GitHub: https://github.com/stwan/devops-netology
+GitLab: https://gitlab.com/stwantod/devops-netology.git
+=== Remotes BEFORE adding GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (fetch)
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (push)
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+=== Remotes AFTER adding GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (fetch)
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (push)
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+=== Task 1: mirror main to GitLab ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false push -u gitlab main
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false branch --set-upstream-to=origin/main main
+  branch 'main' set up to track 'origin/main'.
+  [exit=0]
+Identical main HEAD on GitHub and GitLab: 0f98af887978110343c8fa3f00bc3e4ab69a61b0
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false remote -v
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (fetch)
+  gitlab	https://gitlab.com/stwantod/devops-netology.git (push)
+  origin	https://github.com/stwan/devops-netology.git (fetch)
+  origin	https://github.com/stwan/devops-netology.git (push)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false branch -vv
+  * main 0f98af8 [origin/main] Add Git tools homework
+  [exit=0]
+=== Task 2: lightweight and annotated tags ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false tag v0.0 0f98af887978110343c8fa3f00bc3e4ab69a61b0
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false tag -a v0.1 0f98af887978110343c8fa3f00bc3e4ab69a61b0 -m Version 0.1
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false cat-file -t v0.0
+  commit
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false cat-file -t v0.1
+  tag
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false for-each-ref --format=%(refname:short) %(objecttype) %(objectname) %(subject) refs/tags/v0.0 refs/tags/v0.1
+  v0.0 commit 0f98af887978110343c8fa3f00bc3e4ab69a61b0 Add Git tools homework
+  v0.1 tag c4a26bdcbb5dc3d9cbab8052f75167b2ca2b0467 Version 0.1
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false push origin refs/tags/v0.0 refs/tags/v0.1
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false push gitlab refs/tags/v0.0 refs/tags/v0.1
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false ls-remote origin
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	HEAD
+  212ec98637423dc3671d32fd6106adad048d46c6	refs/heads/git-merge
+  be950c21177a9623f83a3ab3a2b8bf2e226fbfba	refs/heads/git-rebase
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/heads/main
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.0
+  c4a26bdcbb5dc3d9cbab8052f75167b2ca2b0467	refs/tags/v0.1
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.1^{}
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false ls-remote gitlab
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	HEAD
+  48cd24d72b98f2131cd36b95e35a46f6a629b525	refs/heads/backup-initial
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/heads/main
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.0
+  c4a26bdcbb5dc3d9cbab8052f75167b2ca2b0467	refs/tags/v0.1
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.1^{}
+  [exit=0]
+=== Task 3: historical fix branch ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false log main --oneline --max-count=30
+  0f98af8 Add Git tools homework
+  e7b1a37 Clarify Terraform gitignore matching rules
+  35b4eb3 Add branching commit history screenshot
+  27994b3 Add Git branching exercise report
+  be950c2 git-rebase 1
+  e112a06 Merge branch 'git-merge'
+  7a663f5 main: adjust rebase.sh
+  212ec98 merge: use shift
+  e36ad24 merge: @ instead *
+  94483d4 prepare for merge and rebase
+  677ec6f Add commit history screenshot
+  3f242c6 Add verification evidence
+  1429873 Moved and deleted
+  3f6bf76 Prepare to delete and move
+  fd47cf8 Added gitignore
+  e619a46 First commit
+  a773a82 Initial commit
+  [exit=0]
+Historical base: 3f6bf7682f91498ca5234dd46c890b6847fd31fa
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false checkout 3f6bf7682f91498ca5234dd46c890b6847fd31fa
+  Note: switching to '3f6bf7682f91498ca5234dd46c890b6847fd31fa'.
+
+  You are in 'detached HEAD' state. You can look around, make experimental
+  changes and commit them, and you can discard any commits you make in this
+  state without impacting any branches by switching back to a branch.
+
+  If you want to create a new branch to retain commits you create, you may
+  do so (now or later) by using -c with the switch command. Example:
+
+    git switch -c <new-branch-name>
+
+  Or undo this operation with:
+
+    git switch -
+
+  Turn off this advice by setting config variable advice.detachedHead to false
+
+  HEAD is now at 3f6bf76 Prepare to delete and move
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false switch -c fix
+  Switched to a new branch 'fix'
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false push -u origin fix
+  [exit=0]
+=== Graph before change in fix ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false log --graph --oneline --decorate --all -30
+    * 48cd24d (gitlab/backup-initial) Initial commit
+  * 0f98af8 (tag: v0.1, tag: v0.0, origin/main, origin/HEAD, gitlab/main, main) Add Git tools homework
+  * e7b1a37 Clarify Terraform gitignore matching rules
+  * 35b4eb3 Add branching commit history screenshot
+  * 27994b3 Add Git branching exercise report
+  * be950c2 (origin/git-rebase) git-rebase 1
+  *   e112a06 Merge branch 'git-merge'
+  |\
+  | * 212ec98 (origin/git-merge) merge: use shift
+  | * e36ad24 merge: @ instead *
+  * | 7a663f5 main: adjust rebase.sh
+  |/
+  * 94483d4 prepare for merge and rebase
+  * 677ec6f Add commit history screenshot
+  * 3f242c6 Add verification evidence
+  * 1429873 Moved and deleted
+  * 3f6bf76 (HEAD -> fix, origin/fix) Prepare to delete and move
+  * fd47cf8 Added gitignore
+  * e619a46 First commit
+  * a773a82 Initial commit
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false switch fix
+  Already on 'fix'
+  Your branch is up to date with 'origin/fix'.
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false diff -- README.md
+  diff --git a/README.md b/README.md
+  index 3a43e14..1b663e7 100644
+  --- a/README.md
+  +++ b/README.md
+  @@ -20,3 +20,5 @@
+   файлы ОС и локальные журналы.
+
+   Правила проверены командой git check-ignore -v; результаты в журнале выполнения.
+  +
+  +Практическая работа: ветка fix создана от исторического коммита.
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false add README.md
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false diff --cached --check
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false commit -m Update README on fix branch
+  [fix 4f75691] Update README on fix branch
+   1 file changed, 2 insertions(+)
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false push -u origin fix
+  [exit=0]
+=== Graph after change in fix ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false log --graph --oneline --decorate --all -30
+  * 4f75691 (HEAD -> fix, origin/fix) Update README on fix branch
+  |   * 48cd24d (gitlab/backup-initial) Initial commit
+  | * 0f98af8 (tag: v0.1, tag: v0.0, origin/main, origin/HEAD, gitlab/main, main) Add Git tools homework
+  | * e7b1a37 Clarify Terraform gitignore matching rules
+  | * 35b4eb3 Add branching commit history screenshot
+  | * 27994b3 Add Git branching exercise report
+  | * be950c2 (origin/git-rebase) git-rebase 1
+  | *   e112a06 Merge branch 'git-merge'
+  | |\
+  | | * 212ec98 (origin/git-merge) merge: use shift
+  | | * e36ad24 merge: @ instead *
+  | * | 7a663f5 main: adjust rebase.sh
+  | |/
+  | * 94483d4 prepare for merge and rebase
+  | * 677ec6f Add commit history screenshot
+  | * 3f242c6 Add verification evidence
+  | * 1429873 Moved and deleted
+  |/
+  * 3f6bf76 Prepare to delete and move
+  * fd47cf8 Added gitignore
+  * e619a46 First commit
+  * a773a82 Initial commit
+  [exit=0]
+TASKS 1-3 VERIFIED. Complete Task 4 in PyCharm.
+PROJECT FOLDER: C:\Users\WORK\Downloads\git-distributed-hw
+GitHub: https://github.com/stwan/devops-netology
+GitLab: https://gitlab.com/stwantod/devops-netology
+=== Task 4: two IDE commits verified ===
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false log --oneline -3 fix
+  fb63efe IDE: update practice file
+  5410e53 IDE: add practice file
+  4f75691 Update README on fix branch
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false push -u origin fix
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false switch main
+  Switched to branch 'main'
+  Your branch is up to date with 'origin/main'.
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false ls-remote origin
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	HEAD
+  fb63efec643c32db5e926aadd2713e833f3b2e29	refs/heads/fix
+  212ec98637423dc3671d32fd6106adad048d46c6	refs/heads/git-merge
+  be950c21177a9623f83a3ab3a2b8bf2e226fbfba	refs/heads/git-rebase
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/heads/main
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.0
+  c4a26bdcbb5dc3d9cbab8052f75167b2ca2b0467	refs/tags/v0.1
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.1^{}
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false ls-remote gitlab
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	HEAD
+  48cd24d72b98f2131cd36b95e35a46f6a629b525	refs/heads/backup-initial
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/heads/main
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.0
+  c4a26bdcbb5dc3d9cbab8052f75167b2ca2b0467	refs/tags/v0.1
+  0f98af887978110343c8fa3f00bc3e4ab69a61b0	refs/tags/v0.1^{}
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false status --short
+  ?? .idea/
+  [exit=0]
+$ git --no-pager -c core.autocrlf=false -c commit.gpgsign=false log --graph --decorate --oneline --all -35
+  * fb63efe (origin/fix, fix) IDE: update practice file
+  * 5410e53 IDE: add practice file
+  * 4f75691 Update README on fix branch
+  |   * 48cd24d (gitlab/backup-initial) Initial commit
+  | * 0f98af8 (HEAD -> main, tag: v0.1, tag: v0.0, origin/main, origin/HEAD, gitlab/main) Add Git tools homework
+  | * e7b1a37 Clarify Terraform gitignore matching rules
+  | * 35b4eb3 Add branching commit history screenshot
+  | * 27994b3 Add Git branching exercise report
+  | * be950c2 (origin/git-rebase) git-rebase 1
+  | *   e112a06 Merge branch 'git-merge'
+  | |\
+  | | * 212ec98 (origin/git-merge) merge: use shift
+  | | * e36ad24 merge: @ instead *
+  | * | 7a663f5 main: adjust rebase.sh
+  | |/
+  | * 94483d4 prepare for merge and rebase
+  | * 677ec6f Add commit history screenshot
+  | * 3f242c6 Add verification evidence
+  | * 1429873 Moved and deleted
+  |/
+  * 3f6bf76 Prepare to delete and move
+  * fd47cf8 Added gitignore
+  * e619a46 First commit
+  * a773a82 Initial commit
+  [exit=0]
