@@ -1,0 +1,131 @@
+=== 0. Проверка клонированного репозитория ===
+$ git remote get-url origin
+https://github.com/hashicorp/terraform.git
+[exit=0]
+$ git rev-parse --is-shallow-repository
+false
+[exit=0]
+$ git symbolic-ref refs/remotes/origin/HEAD
+refs/remotes/origin/main
+[exit=0]
+Verified default-branch commit: ff79b3b490ca06ec4acc0003212f46a0e89c9008
+
+=== 1. Полный хеш и комментарий ===
+$ git rev-parse --disambiguate=aefea
+aefead2207ef7e2aa5dc81a34aedf0cad4c32545
+[exit=0]
+$ git show -s --format=%H%n%B aefead2207ef7e2aa5dc81a34aedf0cad4c32545
+aefead2207ef7e2aa5dc81a34aedf0cad4c32545
+Update CHANGELOG.md
+[exit=0]
+
+=== 2. Тег, соответствующий коммиту ===
+$ git rev-parse --disambiguate=85024d3
+85024d3100126de36331c6982bfaac02cdab9e76
+[exit=0]
+$ git tag --points-at 85024d3100126de36331c6982bfaac02cdab9e76
+v0.12.23
+[exit=0]
+Exact commit: 85024d3100126de36331c6982bfaac02cdab9e76
+
+=== 3. Родители merge-коммита ===
+$ git rev-parse --disambiguate=b8d720
+b8d720f8340221f2146e4e4870bf2ee0bc48f2d5
+[exit=0]
+$ git rev-list --parents -n 1 b8d720f8340221f2146e4e4870bf2ee0bc48f2d5
+b8d720f8340221f2146e4e4870bf2ee0bc48f2d5 56cd7859e05c36c06b56d013b55a252d0bb7e158 9ea88f22fc6269854151c571162c5bcf958bee2b
+[exit=0]
+$ git show -s --format=%H%n%P%n%s b8d720f8340221f2146e4e4870bf2ee0bc48f2d5
+b8d720f8340221f2146e4e4870bf2ee0bc48f2d5
+56cd7859e05c36c06b56d013b55a252d0bb7e158 9ea88f22fc6269854151c571162c5bcf958bee2b
+Merge pull request #23916 from hashicorp/cgriggs01-stable
+[exit=0]
+
+=== 4. Коммиты между v0.12.23 и v0.12.24 ===
+$ git rev-parse v0.12.23^{commit} v0.12.24^{commit}
+85024d3100126de36331c6982bfaac02cdab9e76
+33ff1c03bb960b332be3af2e333462dde88b279e
+[exit=0]
+$ git log --format=%H%x09%s v0.12.23..v0.12.24
+33ff1c03bb960b332be3af2e333462dde88b279e	v0.12.24
+b14b74c4939dcab573326f4e3ee2a62e23e12f89	[Website] vmc provider links
+3f235065b9347a758efadc92295b540ee0a5e26e	Update CHANGELOG.md
+6ae64e247b332925b872447e9ce869657281c2bf	registry: Fix panic when server is unreachable
+5c619ca1baf2e21a155fcdb4c264cc9e24a2a353	website: Remove links to the getting started guide's old location
+06275647e2b53d97d4f0a19a0fec11f6d69820b5	Update CHANGELOG.md
+d5f9411f5108260320064349b757f55c09bc4b80	command: Fix bug when using terraform login on Windows
+4b6d06cc5dcb78af637bbb19c198faff37a066ed	Update CHANGELOG.md
+dd01a35078f040ca984cdd349f18d0b67e486c35	Update CHANGELOG.md
+225466bc3e5f35baa5d07197bbc079345b77525e	Cleanup after v0.12.23 release
+[exit=0]
+$ git rev-list --count v0.12.23..v0.12.24
+10
+[exit=0]
+
+=== 5. Создание функции providerSource ===
+$ git grep -n -E ^func[[:space:]]+providerSource[[:space:]]*\( v0.14.0 -- *.go
+v0.14.0:provider_source.go:23:func providerSource(configs []*cliconfig.ProviderInstallation, services *disco.Disco) (getproviders.Source, tfdiags.Diagnostics) {
+[exit=0]
+$ git log --reverse --format=%H%x09%s "-Sfunc providerSource(" v0.14.0 -- provider_source.go
+8c928e83589d90a031f811fae52a81be7153e82f	main: Consult local directories as potential mirrors of providers
+[exit=0]
+$ git rev-list --parents -n 1 8c928e83589d90a031f811fae52a81be7153e82f
+8c928e83589d90a031f811fae52a81be7153e82f c945ef129a40366013d7c34f04c8b2fddb71db26
+[exit=0]
+$ git grep -n -E ^func[[:space:]]+providerSource[[:space:]]*\( c945ef129a40366013d7c34f04c8b2fddb71db26 -- *.go
+[exit=1]
+$ git grep -n -E ^func[[:space:]]+providerSource[[:space:]]*\( 8c928e83589d90a031f811fae52a81be7153e82f -- *.go
+8c928e83589d90a031f811fae52a81be7153e82f:provider_source.go:19:func providerSource(services *disco.Disco) getproviders.Source {
+[exit=0]
+$ git show -s "--format=%H%n%an <%ae>%n%s" 8c928e83589d90a031f811fae52a81be7153e82f
+8c928e83589d90a031f811fae52a81be7153e82f
+Martin Atkins <mart@degeneration.co.uk>
+main: Consult local directories as potential mirrors of providers
+[exit=0]
+
+=== 6. История изменений функции globalPluginDirs ===
+$ git grep -n -E ^func[[:space:]]+globalPluginDirs[[:space:]]*\( v0.12.24 -- *.go
+v0.12.24:plugins.go:18:func globalPluginDirs() []string {
+[exit=0]
+$ git log --format=%H%x09%s "-Sfunc globalPluginDirs(" refs/remotes/origin/main -- plugins.go
+7c4aeac5f30aed09c5ef3198141b033eea9912be	stacks: load credentials from config file on startup (#35952)
+8364383c359a6b738a436d1b7745ccdce178df47	Push plugin discovery down into command package
+[exit=0]
+Latest historical definition immediately before the removal/move:
+$ git grep -n -E ^func[[:space:]]+globalPluginDirs[[:space:]]*\( f0b00c45f70310f97c2255839d0342315070f635 -- plugins.go
+f0b00c45f70310f97c2255839d0342315070f635:plugins.go:21:func globalPluginDirs() []string {
+[exit=0]
+$ git grep -n -E ^func[[:space:]]+globalPluginDirs[[:space:]]*\( 7c4aeac5f30aed09c5ef3198141b033eea9912be -- plugins.go
+[exit=1]
+$ git show -s --format=%H%n%s 7c4aeac5f30aed09c5ef3198141b033eea9912be
+7c4aeac5f30aed09c5ef3198141b033eea9912be
+stacks: load credentials from config file on startup (#35952)
+[exit=0]
+$ git log --no-patch --format=%H%x09%s -L :globalPluginDirs:plugins.go f0b00c45f70310f97c2255839d0342315070f635
+78b12205587fe839f10d946ea3fdc06719decb05	Remove config.go and update things using its aliases
+52dbf94834cb970b510f2fba853a5b49ad9b1a46	keep .terraform.d/plugins for discovery
+41ab0aef7a0fe030e84018973a64135b11abcd70	Add missing OS_ARCH dir to global plugin paths
+66ebff90cdfaa6938f26f908c7ebad8d547fea17	move some more plugin search path logic to command
+8364383c359a6b738a436d1b7745ccdce178df47	Push plugin discovery down into command package
+[exit=0]
+
+=== 7. Автор функции synchronizedWriters ===
+$ git grep -n -E ^func[[:space:]]+synchronizedWriters[[:space:]]*\( v0.12.24 -- *.go
+v0.12.24:synchronized_writers.go:15:func synchronizedWriters(targets ...io.Writer) []io.Writer {
+[exit=0]
+$ git log --reverse --format=%H%x09%s "-Sfunc synchronizedWriters(" v0.12.24 -- synchronized_writers.go
+5ac311e2a91e381e2f52234668b49ba670aa0fe5	main: synchronize writes to VT100-faker on Windows
+[exit=0]
+$ git rev-list --parents -n 1 5ac311e2a91e381e2f52234668b49ba670aa0fe5
+5ac311e2a91e381e2f52234668b49ba670aa0fe5 e76654af0179e8b3695288160f2a4c254ddf1c35
+[exit=0]
+$ git grep -n -E ^func[[:space:]]+synchronizedWriters[[:space:]]*\( e76654af0179e8b3695288160f2a4c254ddf1c35 -- *.go
+[exit=1]
+$ git grep -n -E ^func[[:space:]]+synchronizedWriters[[:space:]]*\( 5ac311e2a91e381e2f52234668b49ba670aa0fe5 -- *.go
+5ac311e2a91e381e2f52234668b49ba670aa0fe5:synchronized_writers.go:15:func synchronizedWriters(targets ...io.Writer) []io.Writer {
+[exit=0]
+$ git show -s "--format=%H%n%an <%ae>%n%s" 5ac311e2a91e381e2f52234668b49ba670aa0fe5
+5ac311e2a91e381e2f52234668b49ba670aa0fe5
+Martin Atkins <mart@degeneration.co.uk>
+main: synchronize writes to VT100-faker on Windows
+[exit=0]
